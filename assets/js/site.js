@@ -82,6 +82,7 @@
       +         '<a href="customers.html">도입 레퍼런스</a>'
       +         '<a href="news.html">뉴스</a>'
       +         '<a href="faq.html">자주 묻는 질문</a>'
+      +         '<a href="policy.html">윤리·인권경영 방침</a>'
       +       '</div>'
       +       '<div class="footer-col">'
       +         '<h5>문의</h5>'
