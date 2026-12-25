@@ -18,14 +18,16 @@ if (form) {
   const titles = { '자료 요청': '자료 요청', '취재·협력 제안': '취재·협력 제안', '그 밖의 질문': '질문 보내기' };
   const kind = types[new URLSearchParams(location.search).get('type')];
   if (kind) form.kind.value = kind;
+  const lead = $('.ph .lead'), ask = lead.textContent;
   const adopting = () => !['자료 요청', '취재·협력 제안', '그 밖의 질문'].includes(form.kind.value);
   const need = () => ['kind', 'org', 'contact', ...(adopting() ? ['area'] : [])];
   const preps = $$('[data-prep]').map(x => x.textContent), hint = $('#prep');
   const show = () => {
     $('h1').textContent = titles[form.kind.value] || '도입 문의';
+    lead.textContent = form.kind.value === '자료 요청' ? '필요한 서류 이름과 쓰실 곳을 적어 주세요. 담당자가 준비해 드립니다.' : ask;
     [$('.adopt', form), $('[data-adopt]')].forEach(x => { x.hidden = !adopting(); });
     const tip = preps[form.kind.selectedIndex - 1];
-    hint.hidden = !tip; $('.preps').hidden = !!tip; hint.textContent = tip ? `미리 준비하면 빠릅니다: ${tip}` : '';
+    hint.hidden = !tip; $('.preps').hidden = !!tip; hint.textContent = tip ? `미리 준비하시면 상담이 빨라집니다: ${tip}` : '';
   };
   form.kind.addEventListener('change', show); show();
   const check = n => { const el = form[n], bad = !el.value.trim(); el.closest('.f').classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); return !bad; };

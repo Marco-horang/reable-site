@@ -65,7 +65,7 @@ a[href^="tel:"]{white-space:nowrap}
 .lead a{font-weight:700}
 @media(min-width:1601px){.hero .bg img{-webkit-mask-image:linear-gradient(transparent,#000 14%),linear-gradient(90deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 14%),linear-gradient(90deg,transparent,#000 30%);mask-composite:intersect}}
 .cap{font-size:14px;line-height:1.55;color:var(--sub)}
-.dark .cap{color:#CFD5C1}
+.dark .cap,.dark .note{color:#CFD5C1}
 .hero>.cap{position:absolute;z-index:1;right:var(--gut);bottom:22px}
 
 /* 안쪽 쪽의 머리 */
@@ -102,6 +102,7 @@ a[href^="tel:"]{white-space:nowrap}
 .photo img{width:100%;border-radius:var(--r);aspect-ratio:1;object-fit:cover}
 .photo .cap{margin-top:14px}
 .photo .cap a{font-weight:700;padding-block:4px}
+.policy-table a{padding-block:4px}
 .note{margin-top:24px;font-size:16px;color:var(--sub)}
 .note a{padding-block:4px}
 
@@ -176,16 +177,14 @@ h2+.two{margin-top:44px}
 .day p{margin-top:12px;font-size:16.5px;line-height:1.6}
 
 /* 세척 순서와 실제 사진 */
-.wash{display:grid;grid-template-columns:repeat(3,1fr);gap:52px clamp(24px,3vw,48px);margin-top:52px;counter-reset:w}
-.wash li{counter-increment:w;padding-top:22px;border-top:1.5px solid var(--text)}
-.wash li::before{content:counter(w);display:block;font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--green)}
-.wash h3{font-size:24px;margin-top:22px;letter-spacing:-.03em}
+.wash{display:grid;grid-template-columns:repeat(12,1fr);gap:52px clamp(20px,2.4vw,36px);margin-top:52px;counter-reset:w}
+.wash li{counter-increment:w;grid-column:span 4}
+.wash li:nth-child(n+4){grid-column:span 3}
+.wash img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.wash h3{font-size:23px;margin-top:20px;letter-spacing:-.03em}
+.wash h3::before{content:counter(w);margin-right:.45em;color:var(--green);font-weight:800}
 .wash p{margin-top:8px;color:var(--sub)}
 .wash+.note{margin-top:44px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(16px,2vw,28px);margin-top:44px}
-.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
-.shots img[src*=atp]{object-position:0 50%}
-.shots figcaption{margin-top:12px;font-size:16px;line-height:1.55;color:var(--sub);text-wrap:balance}
 
 /* 목록, 두 갈래 안내, 거점 비율 */
 .check{border-top:1.5px solid var(--text)}
@@ -332,7 +331,8 @@ a.big:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-
  .cards{grid-template-columns:1fr;gap:52px}
  .cards h3{margin-top:20px}
  .day{grid-template-columns:1fr}
- .wash,.shots{grid-template-columns:1fr 1fr}
+ .wash{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wash li:nth-child(n){grid-column:auto}
  .toc{position:static}.toc li:not(.d){display:none}.toc .d:not(:first-child){margin-top:0}
  .foot .g{grid-template-columns:1fr 1fr}
  .foot .g>div:first-child,.foot .g>div:last-child{grid-column:1/-1}
@@ -371,15 +371,12 @@ a.big:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-
 }
 @media(max-width:600px){
  .tbl.big td:nth-child(2){text-wrap:balance}
- .steps,.wash,.shots,.f2{grid-template-columns:1fr}
+ .steps,.f2{grid-template-columns:1fr}
  .steps{gap:32px;margin-top:36px}
  .steps li{display:grid;grid-template-columns:46px 1fr;padding-top:20px}
  .steps li::before{grid-row:1/4;margin:0;font-size:30px}
  .steps li>*{grid-column:2}
- .wash{gap:32px;margin-top:36px}
- .wash li{display:grid;grid-template-columns:46px 1fr;padding-top:20px}
- .wash li::before{grid-row:1/3;font-size:30px}
- .wash h3{margin-top:0}.wash p{grid-column:2}
+ .wash{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:36px}
  .facts>div{grid-template-columns:1fr;gap:4px}
  .kids{font-size:18px}
  .tbl{margin-top:32px}
@@ -397,7 +394,7 @@ a.big:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-
  .tbl td[data-l]::before{content:attr(data-l);display:block;font-weight:700;font-size:15px;color:var(--green)}
  .tbl.big td[data-l]::before{display:none}
  .tbl.cmp td{margin-top:12px}
- .tbl:not(.cmp,.big) td[data-l]{position:relative;padding-left:5.2em}
+ .tbl:not(.cmp,.big) td[data-l]{position:relative;padding-left:5.8em}
  .tbl:not(.cmp,.big) td[data-l]::before{position:absolute;left:0;top:0;line-height:30px}
  .split{flex-direction:column;min-height:0}
  .split div{flex:none!important}
