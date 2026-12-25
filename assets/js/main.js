@@ -30,22 +30,23 @@ if (form) {
   form.kind.addEventListener('change', show); show();
   const check = n => { const el = form[n], bad = !el.value.trim(); el.closest('.f').classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); return !bad; };
   need().concat('area').forEach(n => form[n].addEventListener('change', () => check(n)));
-  form.addEventListener('submit', e => {
+  const send = $('[type=submit]', form), fail = $('#fail'), done = $('#done');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const miss = need().filter(n => !check(n));
     if (miss.length) { form[miss[0]].focus(); return; }
-    const v = n => form[n].value.trim() || '아직 정하지 않음';
-    const lines = [`문의 유형: ${v('kind')}`, `기관 이름: ${v('org')}`, `연락처: ${v('contact')}`];
-    if (adopting()) lines.push(`지역: ${v('area')}`, `맡길 식기: ${$$('[name=item]:checked', form).map(x => x.value).join(', ') || '아직 정하지 않음'}`, `하루 사용 수량: ${v('amount')}`, `시작 희망 시기: ${v('when')}`);
-    const to = 'ceo@re-able.co.kr', subject = `[${adopting() ? '도입 문의' : v('kind')}] ${v('org')}${adopting() ? ` (${v('kind')})` : ''}`;
-    const body = `${lines.join('\n')}\n\n남길 말씀:\n${form.memo.value.trim() || '없음'}`;
-    $('#r-to').textContent = to; $('#r-subject').textContent = subject; $('#r-body').textContent = body;
-    const a = $('#mail'); a.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    $('.done').hidden = false; $('.done').focus(); a.click();
+    const data = new URLSearchParams(new FormData(form));
+    if (!adopting()) ['area', 'item', 'amount', 'start_when'].forEach(n => data.delete(n));
+    send.disabled = true; send.textContent = '보내는 중입니다'; fail.textContent = '';
+    let why = '';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: data, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) why = (await r.json()).error;
+    } catch { why = '지금은 연결이 되지 않습니다.'; }
+    send.disabled = false; send.textContent = '문의 보내기';
+    if (why) { fail.textContent = `${why} 적으신 내용은 그대로 있습니다. 다시 눌러도 안 되면 1668-5243으로 전화해 주세요.`; return; }
+    $('#r-contact').textContent = data.get('contact');
+    form.hidden = true; done.hidden = false;
+    done.scrollIntoView({ block: 'center', behavior: 'instant' }); done.focus({ preventScroll: true });  // 긴 양식이 사라지면 화면이 아래로 밀린다
   });
-  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    const el = $('#' + b.dataset.copy), s = $('#copied'), name = b.getAttribute('aria-label').replace(' 복사', '');
-    try { await navigator.clipboard.writeText(el.textContent); s.textContent = `${name} 복사 완료. 메일에 붙여 넣어 주세요.`; }
-    catch { getSelection().selectAllChildren(el); s.textContent = `${name} 글자를 선택해 두었습니다. Ctrl+C로 복사해 주세요.`; }
-  }));
 }

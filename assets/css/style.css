@@ -261,13 +261,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .adopt[hidden],.done[hidden]{display:none}
 .form .btn{width:100%;margin-top:30px}
 .form .note{margin-top:16px}
-.done{margin-top:28px;padding-top:28px;border-top:1.5px solid var(--text)}
-.done h2{font-size:26px}
-.done dl{margin-top:18px;border-top:1px solid var(--line)}
-.done dl>div{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding-block:14px;border-bottom:1px solid var(--line)}
-.done dt{font-weight:700;line-height:46px}
-.done dd{white-space:pre-wrap;overflow-wrap:anywhere;padding-block:9px}
-.form .done .btn{width:auto;margin:0;min-height:46px;padding:0 20px}
+.done h2{font-size:clamp(28px,3vw,38px)}
+.done p{margin-top:16px}
+.done a{white-space:nowrap}
+.fail:not(:empty){display:block;margin-top:16px}
+.hp{position:absolute;left:-9999px}
 .side h2{font-size:clamp(23px,2.1vw,29px)}
 .side>*+h2,.side>div,.side>div>*+h2,.preps{margin-top:56px}
 .side .check{margin-top:20px}
@@ -403,8 +401,6 @@ a.big:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-
  .tbl:not(.cmp,.big) td[data-l]::before{position:absolute;left:0;top:0;line-height:30px}
  .split{flex-direction:column;min-height:0}
  .split div{flex:none!important}
- .done dl>div{grid-template-columns:minmax(0,1fr) auto}
- .done dd{grid-column:1/-1;grid-row:2;padding-top:0}
  .policy-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .policy-table tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
  .policy-table td{display:block;padding:3px 0;border:0}
